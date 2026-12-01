@@ -17,7 +17,7 @@ export function BioSection() {
           <SlideInOnScroll direction="left" duration={700} delay={100}>
             <p>
               Hi, my name is Linh. I grew up in Quang Ngai, Vietnam, and I am currently
-              a second-year student in the Advanced Program in Computer Science at the
+              a third-year student in the Advanced Program in Computer Science at the
               University of Science, Ho Chi Minh City. Previously, I studied in the
               Mathematics specialized program at Le Khiet High School for the Gifted in
               Quang Ngai.
