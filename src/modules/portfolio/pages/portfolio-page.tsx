@@ -92,15 +92,15 @@ function PublicationPanel({ item }: { item: Publication }) {
           )}
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
-          {item.program && (
+          {item.record && (
             <a
-              href={item.program}
+              href={item.record.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Program · ${item.title}`}
+              aria-label={`${item.record.label} · ${item.title}`}
               className="inline-flex min-h-7 items-center gap-0.5 whitespace-nowrap rounded-sm transition-colors hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-cyan-300 hover:text-cyan-100"
             >
-              Program
+              {item.record.label}
               <ArrowUpRight className="size-3 opacity-75" aria-hidden="true" />
             </a>
           )}

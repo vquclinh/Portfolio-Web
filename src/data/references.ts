@@ -122,16 +122,24 @@ export const awards = {
   },
 } satisfies Record<string, Award>;
 
-// Keep the program separate from the proceedings and supporting links.
-// A paper without a program can use its venue entry or a temporary record.
+// Add a proceedings URL when a paper is published. Keep the program for Timeline.
 type PaperRecord = {
+  proceedings?: string;
   program?: string;
-  venue?: string;
   fallback?: string;
 };
 
-export function programUrl(record: PaperRecord) {
-  return record.program?.trim() || record.venue?.trim() || record.fallback?.trim();
+export type PublicationLink = {
+  label: "Proceedings" | "Program";
+  href: string;
+};
+
+export function publicationLink(record: PaperRecord): PublicationLink | undefined {
+  const proceedings = record.proceedings?.trim();
+  if (proceedings) return { label: "Proceedings", href: proceedings };
+
+  const program = record.program?.trim() || record.fallback?.trim();
+  return program ? { label: "Program", href: program } : undefined;
 }
 
 export const paperRecords = {
@@ -140,7 +148,7 @@ export const paperRecords = {
   },
   coverKbc: {
     program: "https://www.akbc.ws/2026/#:~:text=COVER-KBC",
-    venue: "https://aclanthology.org/2026.akbc-1.37/",
+    proceedings: "https://aclanthology.org/2026.akbc-1.37/",
   },
   edgar: {
     program: "https://easychair.org/smart-program/SOICT2026/2026-12-04.html#:~:text=EDGAR",
@@ -171,7 +179,7 @@ export const researchSources = {
       {
         label: "Research",
         rows: [
-          { label: "ACL Anthology", note: "Published paper", links: [{ href: paperRecords.coverKbc.venue }] },
+          { label: "ACL Anthology", note: "Published paper", links: [{ href: paperRecords.coverKbc.proceedings }] },
           { label: "DOI", note: "10.18653/2026.akbc-1.37", links: [{ href: "https://doi.org/10.18653/2026.akbc-1.37" }] },
           { label: "GitHub", note: "Source code", links: [{ href: "https://github.com/vquclinh/cover-kbc" }] },
         ],

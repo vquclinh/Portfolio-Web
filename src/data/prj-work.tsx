@@ -1,4 +1,4 @@
-import { awards, paperRecords, programUrl, type Award } from "./references";
+import { awards, paperRecords, publicationLink, type Award, type PublicationLink } from "./references";
 import localfoodImg from "../assets/prj-img/local-food.png"
 import spotifycuiImg from "../assets/prj-img/spotify-cui.png"
 import datastrucImg from "../assets/prj-img/datastructurevis.png"
@@ -22,7 +22,7 @@ export type Publication = {
   authors: string;
   venue: string;
   venueTag?: string;
-  program?: string;
+  record?: PublicationLink;
   pdf?: string;
   poster?: string;
 };
@@ -35,7 +35,7 @@ export const publications: Publication[] = [
         authors: "Huy-Hoang Pham-Le, Nhat-Bao Vo, Dong-Quan Ngo-Nguyen, Quoc-Linh Vo, Le-Bao Nguyen-Van, Minh-Triet Tran",
         venue: "MMM 2027 (Track VBS)",
         venueTag: "CORE B Conference",
-        program: programUrl(paperRecords.clueScope),
+        record: publicationLink(paperRecords.clueScope),
         pdf: "/papers/ClueScope.pdf",
     },
     {
@@ -44,7 +44,7 @@ export const publications: Publication[] = [
         date: "2026",
         authors: "Quoc-Linh Vo",
         venue: "AKBC Workshop @ EMNLP 2026",
-        program: programUrl(paperRecords.coverKbc),
+        record: publicationLink(paperRecords.coverKbc),
         pdf: "/papers/AKBC_2026.pdf",
         poster: "/papers/cover-kbc-poster.pdf",
     },
@@ -54,7 +54,7 @@ export const publications: Publication[] = [
         date: "2026",
         authors: "Huy-Hoang Pham-Le, Nhat-Bao Vo, Dong-Quan Ngo-Nguyen, Quoc-Linh Vo, Le-Bao Nguyen-Van",
         venue: "SoICT 2026",
-        program: programUrl(paperRecords.edgar),
+        record: publicationLink(paperRecords.edgar),
         pdf: "/papers/CAD_VR.pdf",
         poster: "/papers/edgar-poster.pdf",
     },
