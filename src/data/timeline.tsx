@@ -1,9 +1,13 @@
+import { awards, paperRecords, researchSources, type SourceCollection } from "./references";
+
 export type TimelineEvent = {
   id: string;
   date: string;
   description: string | string[];
   details?: string[];
   highlight?: boolean;
+  sources?: SourceCollection;
+  program?: string;
 };
 
 export const timelineEvents: TimelineEvent[] = [
@@ -14,21 +18,24 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     id: "t14",
+    program: paperRecords.clueScope.program,
     date: "20/10/2026",
-    description: "Paper accepted for the 33rd International Conference on Multimedia Modeling 2027 (MMM 2027)",
+    description: "ClueScope accepted for the 33rd International Conference on Multimedia Modeling 2027 (MMM 2027)",
     highlight: true,
   },
   {
     id: "t13",
+    sources: researchSources.edgar,
     date: "19/10/2026",
-    description: "Paper accepted for the 15th International Symposium on Information and Communication Technology 2026 (SoICT 2026)",
+    description: "EDGAR accepted for the 15th International Symposium on Information and Communication Technology 2026 (SoICT 2026)",
     highlight: true,
   },
   {
     id: "t12",
-    date: "18/10/2026",
-    description: "Third Prize - AI Challenge HCMC 2026",
-    details: ["Awarded by Department of Science and Technology of Ho Chi Minh City"],
+    sources: awards.aiChallenge.sources,
+    date: "17/10/2026",
+    description: "Third Prize — AI Challenge HCMC 2026 (Division A, team APCS ⊕ CNTN)",
+    details: ["Awarded by the Ho Chi Minh City Department of Science and Technology"],
     highlight: true,
   },
   {
@@ -38,10 +45,11 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     id: "t11",
+    sources: researchSources.coverKbc,
     date: "01/09/2026",
     description: [
       "Top 10 - AKBC Shared Task 2026",
-      "Paper accepted for the AKBC Workshop @ EMNLP 2026",
+      "COVER-KBC accepted for the AKBC Workshop @ EMNLP 2026",
     ],
     highlight: true,
   },
@@ -52,8 +60,10 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     id: "t7",
+    sources: awards.hackaithon.sources,
+    highlight: true,
     date: "23/07/2026",
-    description: "Third Prize (Top 3) - Vietnamese Student HackAIthon",
+    description: "Third Prize — Vietnamese Student HackAIthon 2026 (Category C)",
     details: ["Awarded by the Vietnam Student Association"],
   },
   {

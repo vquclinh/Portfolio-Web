@@ -1,3 +1,4 @@
+import { SourcesButton } from "@/shared/components/ReferenceLink";
 import { ExternalLink, Github, Bot, Gamepad2, Globe, Layers, Code2, Cpu, ArrowUpRight, AppWindow, Trophy, BookOpen, FileText, Blocks } from "lucide-react";
 import { useState, type ElementType } from "react";
 import { publications, projects, skills, type Publication, type Project, type ProjectDomain } from "../../../data/prj-work";
@@ -50,75 +51,71 @@ function projectToModalItem(item: Project): ProjectModalItem {
     github: item.github,
     paper: item.paper,
     poster: item.poster,
+    competition: item.competition,
   };
 }
 
 // Publication Panel
 function PublicationPanel({ item }: { item: Publication }) {
-  const paperUrl = item.paperUrl?.trim();
-  const pdfUrl = item.pdfUrl?.trim();
-  const githubUrl = item.githubUrl?.trim();
-  const posterUrl = item.posterUrl?.trim();
-  const proceedingsUrl = item.proceedingsUrl?.trim();
+  const actions = [
+    { label: "PDF", href: item.pdf },
+    { label: "Poster", href: item.poster },
+  ];
   const authorParts = item.authors.split(/(Quoc-Linh Vo)/g);
 
   return (
     <article className="rounded-lg border border-zinc-800 bg-zinc-900/80 p-4 sm:p-5">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="min-w-0 flex-1">
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-800/50 bg-cyan-950/45 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-cyan-200">
-              <BookOpen className="h-3 w-3" />
-              Paper
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-800/50 bg-cyan-950/45 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-cyan-200">
+          <BookOpen className="h-3 w-3" />
+          Paper
+        </span>
+        <span className="text-xs text-zinc-400">{item.date}</span>
+      </div>
+
+      <h3 className="text-base font-semibold leading-snug text-cyan-200 sm:text-lg">
+        {item.title}
+      </h3>
+      <p className="mt-1.5 text-sm text-zinc-100">
+        {authorParts.map((part, index) =>
+          part === "Quoc-Linh Vo" ? <em key={index}>{part}</em> : part
+        )}
+      </p>
+
+      <div className="mt-2 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-zinc-300">{item.venue}</span>
+          {item.venueTag && (
+            <span className="inline-flex items-center rounded-sm bg-[#4b4730] px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+              {item.venueTag}
             </span>
-            <span className="text-xs text-zinc-500">{item.date}</span>
-          </div>
-
-          <h3 className="text-base font-semibold leading-snug text-cyan-200 sm:text-lg">
-            {item.title}
-          </h3>
-          <p className="mt-1.5 text-sm text-zinc-100">
-            {authorParts.map((part, index) =>
-              part === "Quoc-Linh Vo" ? <em key={index}>{part}</em> : part
-            )}
-          </p>
-
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-zinc-300">{item.venue}</span>
-              {item.venueTag && (
-                <span className="inline-flex items-center rounded-sm bg-[#4b4730] px-2 py-0.5 text-[11px] font-semibold text-amber-300">
-                  {item.venueTag}
-                </span>
-              )}
-            </div>
-            <div className="flex shrink-0 flex-wrap items-center justify-end gap-x-3 gap-y-1 text-sm">
-              {paperUrl && (
-                <a href={paperUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline decoration-cyan-700 underline-offset-2 transition-colors hover:text-cyan-200">
-                  paper
-                </a>
-              )}
-              {posterUrl && (
-                <a href={posterUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline decoration-cyan-700 underline-offset-2 transition-colors hover:text-cyan-200">
-                  poster
-                </a>
-              )}
-              {githubUrl && (
-                <a href={githubUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline decoration-cyan-700 underline-offset-2 transition-colors hover:text-cyan-200">
-                  code
-                </a>
-              )}
-              {proceedingsUrl ? (
-                <a href={proceedingsUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline decoration-cyan-700 underline-offset-2 transition-colors hover:text-cyan-200">
-                  proceedings
-                </a>
-              ) : pdfUrl ? (
-                <a href={pdfUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline decoration-cyan-700 underline-offset-2 transition-colors hover:text-cyan-200">
-                  pdf
-                </a>
-              ) : null}
-            </div>
-          </div>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+          {item.program && (
+            <a
+              href={item.program}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Program · ${item.title}`}
+              className="inline-flex min-h-7 items-center gap-0.5 whitespace-nowrap rounded-sm transition-colors hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-cyan-300 hover:text-cyan-100"
+            >
+              Program
+              <ArrowUpRight className="size-3 opacity-75" aria-hidden="true" />
+            </a>
+          )}
+          {actions.map(({ label, href }) => href?.trim() && (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${label} · ${item.title}`}
+              className="inline-flex min-h-7 items-center rounded-sm text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-cyan-200 hover:decoration-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {label}
+            </a>
+          ))}
         </div>
       </div>
     </article>
@@ -130,26 +127,11 @@ function ProjectCard({ item, onSelect }: { item: Project; onSelect: (modalItem: 
   const config     = DOMAIN_CONFIG[item.domain];
   const DomainIcon = config.icon;
 
-  // Keep the inner links working as direct navigation without triggering the card's detail modal.
-  const stop = (e: React.MouseEvent) => e.stopPropagation();
   const comp = item.competition;
+  const award = comp?.award;
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-label={`View details for ${item.title}`}
-      onClick={() => onSelect(projectToModalItem(item))}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onSelect(projectToModalItem(item));
-        }
-      }}
-      className={`group relative cursor-pointer rounded-xl border border-zinc-800 bg-zinc-900 hover:border-emerald-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 transition-all duration-200 overflow-hidden flex flex-col${comp ? " has-competition" : ""}`}
-    >
-      <span className="competition-rail" aria-hidden="true" />
-
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 transition-colors hover:border-emerald-900/60">
       <div className="relative h-50 overflow-hidden bg-zinc-800 shrink-0">
         {item.image && (
           <img
@@ -173,33 +155,31 @@ function ProjectCard({ item, onSelect }: { item: Project; onSelect: (modalItem: 
       </div>
 
       {comp && (
-        <div className="competition-passport px-4 py-1.5" aria-label={`Competition: ${comp.name}`}>
-          <div className="competition-passport__short flex items-center gap-2 min-w-0">
-            <Trophy className="w-3 h-3 shrink-0 text-teal-300" />
-            <span className="text-[11px] font-semibold text-teal-200 whitespace-nowrap">{comp.short}</span>
-            <span className="hidden sm:block text-[10px] text-zinc-400 truncate">{comp.subtitle}</span>
-          </div>
-          <div className="competition-passport__full">
-            <div>
-              <p className="text-[11px] font-medium text-teal-100 truncate">{comp.name}</p>
-              <p className="text-[10px] text-zinc-300/90 truncate">{comp.subtitle}</p>
-            </div>
-          </div>
+        <div className="flex items-center gap-2 border-b border-zinc-800 bg-teal-950/20 px-5 py-2 text-[11px]" title={`${comp.name} · ${comp.subtitle}`}>
+          <Trophy className="size-3 shrink-0 text-teal-300" aria-hidden="true" />
+          <span className="shrink-0 font-medium text-teal-200">{comp.short}</span>
+          {award ? (
+            <span className="ml-auto font-medium text-amber-200">{award.result}</span>
+          ) : (
+            <span className="truncate text-zinc-400">{comp.subtitle}</span>
+          )}
         </div>
       )}
 
-      <div className="p-5 flex flex-col flex-1 gap-3">
+      <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
-          <div className="flex items-center flex-wrap gap-2 mb-2">
-            <h3 className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors duration-200">{item.title}</h3>
-            {comp && (
-              <span className="competition-pill" aria-label={`Competition entry: ${comp.name}`}>
-                <Trophy className="w-2.5 h-2.5" aria-hidden="true" />
-                {comp.short}
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-zinc-300 leading-relaxed line-clamp-5">{item.description}</p>
+          <h3 className="mb-2 text-sm font-semibold text-white transition-colors group-hover:text-emerald-300">
+            {/* The button covers the card. Footer links sit above it and remain independent tab stops. */}
+            <button
+              type="button"
+              aria-label={`View details for ${item.title}`}
+              onClick={() => onSelect(projectToModalItem(item))}
+              className="cursor-pointer text-left outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-emerald-300"
+            >
+              {item.title}
+            </button>
+          </h3>
+          <p className="text-xs text-zinc-300 leading-relaxed line-clamp-5">{item.summary ?? item.description}</p>
         </div>
 
         <div className="flex flex-wrap gap-1 mt-auto pt-1">
@@ -210,24 +190,30 @@ function ProjectCard({ item, onSelect }: { item: Project; onSelect: (modalItem: 
           ))}
         </div>
 
-        <div className="flex gap-3 pt-3 border-t border-zinc-800">
+        <div className="flex flex-wrap items-center gap-x-3 border-t border-zinc-800 pt-2">
           {item.demo && (
-            <a href={item.demo} target="_blank" rel="noreferrer" onClick={stop} className="flex items-center gap-1 text-xs text-zinc-400 hover:text-emerald-300 transition-colors">
+            <a href={item.demo} target="_blank" rel="noreferrer" className="relative z-10 flex min-h-7 items-center gap-1 text-xs text-zinc-300 hover:text-emerald-300 transition-colors">
               <ExternalLink className="w-3 h-3" /> Demo
             </a>
           )}
           {item.poster ? (
-            <a href={item.poster} target="_blank" rel="noreferrer" onClick={stop} className="flex items-center gap-1 text-xs text-zinc-400 hover:text-emerald-300 transition-colors">
+            <a href={item.poster} target="_blank" rel="noreferrer" className="relative z-10 flex min-h-7 items-center gap-1 text-xs text-zinc-300 hover:text-emerald-300 transition-colors">
               <FileText className="w-3 h-3" /> Poster
             </a>
           ) : item.github && (
-            <a href={item.github} target="_blank" rel="noreferrer" onClick={stop} className="flex items-center gap-1 text-xs text-zinc-400 hover:text-emerald-300 transition-colors">
+            <a href={item.github} target="_blank" rel="noreferrer" className="relative z-10 flex min-h-7 items-center gap-1 text-xs text-zinc-300 hover:text-emerald-300 transition-colors">
               <Github className="w-3 h-3" /> Code
             </a>
           )}
+          {award && (
+            <SourcesButton
+              sources={award.sources}
+              className="relative z-10 ml-auto text-zinc-300 hover:text-emerald-300"
+            />
+          )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 

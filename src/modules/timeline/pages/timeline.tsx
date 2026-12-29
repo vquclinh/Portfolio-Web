@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+import { SourcesButton } from "@/shared/components/ReferenceLink";
 import { timelineEvents, type TimelineEvent } from "../../../data/timeline";
 import { cn } from "../../../shared/lib/utils";
 
@@ -51,6 +53,20 @@ function TimelineCard({ event }: { event: TimelineEvent }) {
             <li key={detail}>{detail}</li>
           ))}
         </ul>
+      )}
+      {event.sources && (
+        <SourcesButton sources={event.sources} className="mt-2 text-amber-200/85 hover:text-amber-100" />
+      )}
+      {event.program && (
+        <a
+          href={event.program}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Program · ${lines[0]}`}
+          className="mt-2 inline-flex min-h-8 items-center gap-1 text-xs font-medium text-amber-200/85 hover:text-amber-100"
+        >
+          Program <ArrowUpRight className="size-3" aria-hidden="true" />
+        </a>
       )}
     </div>
   );

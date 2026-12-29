@@ -1,5 +1,7 @@
+import type { Competition } from "@/data/prj-work";
+import { SourcesButton } from "@/shared/components/ReferenceLink";
 import { ExternalLink, Github, ArrowUpRight, FileText } from "lucide-react";
-import type { ElementType } from "react";
+import { useRef, type ElementType } from "react";
 
 import {
   Dialog,
@@ -24,6 +26,7 @@ export type ProjectModalItem = {
   github?: string;
   paper?: string;
   poster?: string;
+  competition?: Competition;
 };
 
 type ProjectModalProps = {
@@ -47,7 +50,10 @@ const ACCENT: Record<ProjectModalItem["accent"], { tag: string; link: string }> 
 };
 
 export function ProjectModal({ item, onClose }: ProjectModalProps) {
+  const opener = useRef<HTMLElement | null>(null);
   const BadgeIcon = item?.badge.icon;
+  const competition = item?.competition;
+  const award = competition?.award;
   const accent = item ? ACCENT[item.accent] : ACCENT.emerald;
 
   // Only render links that actually exist — empty strings are skipped.
@@ -63,10 +69,19 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
   return (
     <Dialog open={item !== null} onOpenChange={(open) => !open && onClose()}>
       {/* Uniform width + image; height hugs the content and only scrolls when it would overflow the viewport. */}
-      <DialogContent className="flex max-h-[85vh] w-full max-w-2xl flex-col gap-0 overflow-hidden border-zinc-800 bg-zinc-900 p-0 text-white">
+      <DialogContent
+        className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden border-zinc-800 bg-zinc-900 p-0 text-white sm:max-w-2xl [&>button]:top-2 [&>button]:right-2 [&>button]:rounded-full [&>button]:bg-zinc-950/80 [&>button]:p-2"
+        onOpenAutoFocus={() => {
+          opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          opener.current?.focus({ preventScroll: true });
+        }}
+      >
         {item && BadgeIcon && (
           <>
-            <div className="relative h-56 w-full shrink-0 overflow-hidden bg-zinc-800">
+            <div className="relative h-[min(26dvh,14rem)] w-full shrink-0 overflow-hidden bg-zinc-800">
               {item.image ? (
                 <img
                   src={item.image}
@@ -92,15 +107,27 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
               </span>
             </div>
 
-            <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-6">
+            <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-5 sm:p-6">
               <DialogHeader className="gap-1 text-left">
                 <DialogTitle className="text-lg font-semibold text-white">
                   {item.title}
                 </DialogTitle>
                 <DialogDescription className="text-xs text-zinc-400">
-                  {item.badge.label} · {item.date}
+                  {competition ? competition.name : `${item.badge.label} · ${item.date}`}
+                  {competition && !award && ` · ${competition.subtitle}`}
                 </DialogDescription>
               </DialogHeader>
+
+              {competition && award && (
+                <section aria-label="Award and coverage" className="border-l-2 border-amber-200/50 pl-3">
+                  <p className="text-[13px] leading-5 text-zinc-300">
+                    <span className="font-medium text-amber-200">{award.result}</span>
+                    <span className="mx-2 text-zinc-500" aria-hidden="true">·</span>
+                    {award.context}
+                  </p>
+                  <SourcesButton sources={award.sources} className="mt-0.5 text-zinc-300 hover:text-emerald-300" />
+                </section>
+              )}
 
               <p className="text-sm leading-relaxed text-zinc-300">
                 {item.description}

@@ -1,3 +1,4 @@
+import { awards, paperRecords, programUrl, type Award } from "./references";
 import localfoodImg from "../assets/prj-img/local-food.png"
 import spotifycuiImg from "../assets/prj-img/spotify-cui.png"
 import datastrucImg from "../assets/prj-img/datastructurevis.png"
@@ -21,11 +22,9 @@ export type Publication = {
   authors: string;
   venue: string;
   venueTag?: string;
-  paperUrl?: string;
-    pdfUrl?: string;
-  githubUrl?: string;
-  posterUrl?: string;
-  proceedingsUrl?: string;
+  program?: string;
+  pdf?: string;
+  poster?: string;
 };
 
 export const publications: Publication[] = [
@@ -36,8 +35,8 @@ export const publications: Publication[] = [
         authors: "Huy-Hoang Pham-Le, Nhat-Bao Vo, Dong-Quan Ngo-Nguyen, Quoc-Linh Vo, Le-Bao Nguyen-Van, Minh-Triet Tran",
         venue: "MMM 2027 (Track VBS)",
         venueTag: "CORE B Conference",
-        pdfUrl: "/papers/ClueScope.pdf",
-        proceedingsUrl: "",
+        program: programUrl(paperRecords.clueScope),
+        pdf: "/papers/ClueScope.pdf",
     },
     {
         id: "cover-kbc",
@@ -45,10 +44,9 @@ export const publications: Publication[] = [
         date: "2026",
         authors: "Quoc-Linh Vo",
         venue: "AKBC Workshop @ EMNLP 2026",
-        githubUrl: "https://github.com/vquclinh/cover-kbc",
-        posterUrl: "/papers/cover-kbc-poster.pdf",
-        pdfUrl: "/papers/AKBC_2026.pdf",
-        proceedingsUrl: "https://aclanthology.org/2026.akbc-1.37/",
+        program: programUrl(paperRecords.coverKbc),
+        pdf: "/papers/AKBC_2026.pdf",
+        poster: "/papers/cover-kbc-poster.pdf",
     },
     {
         id: "cad-vr",
@@ -56,9 +54,9 @@ export const publications: Publication[] = [
         date: "2026",
         authors: "Huy-Hoang Pham-Le, Nhat-Bao Vo, Dong-Quan Ngo-Nguyen, Quoc-Linh Vo, Le-Bao Nguyen-Van",
         venue: "SoICT 2026",
-        posterUrl: "/papers/edgar-poster.pdf",
-        pdfUrl: "/papers/CAD_VR.pdf",
-        proceedingsUrl: "",
+        program: programUrl(paperRecords.edgar),
+        pdf: "/papers/CAD_VR.pdf",
+        poster: "/papers/edgar-poster.pdf",
     },
 ];
 
@@ -70,7 +68,7 @@ export type Competition = {
   name: string;
   subtitle: string;
   short: string;
-  url?: string;
+  award?: Award;
 };
 
 export type Project = {
@@ -80,12 +78,13 @@ export type Project = {
   domain: ProjectDomain;
   section: ProjectSection;
   description: string;
+  summary?: string;
   tags: string[];
   demo: string;
   github: string;
   image: string;
   paper?: string;
-    poster?: string;
+  poster?: string;
   competition?: Competition;
 };
 
@@ -97,14 +96,15 @@ export const projects: Project[] = [
         domain: "AI",
         section: "featured",
         description:
-            "Participation in the AI Challenge Ho Chi Minh 2026. Project details and technical materials are intentionally not public; the event poster is available below.",
+            "A video retrieval project by team APCS ⊕ CNTN for Division A of the Ho Chi Minh City AI Challenge. The event poster is available below. Technical materials remain private.",
         tags: ["AI", "Computer Vision", "Competition"],
         demo: "",
         github: "",
         image: aic2026Img,
         competition: {
             name: "AI Challenge 2026",
-            subtitle: "Table A",
+            subtitle: "Division A",
+            award: awards.aiChallenge,
             short: "AI Challenge 2026",
         },
         poster: "/AIC2026_poster.pdf",
@@ -112,6 +112,7 @@ export const projects: Project[] = [
     {
         id: "p11",
         title: "FastMCQ Agent",
+        summary: "A Vietnamese question-answering system that reserves extra reasoning for the hardest multiple-choice questions to stay within a fixed compute budget.",
         date: "2026",
         domain: "AI",
         section: "featured",
@@ -124,6 +125,7 @@ export const projects: Project[] = [
         competition: {
             name: "Vietnamese Student HackAIthon 2026",
             subtitle: "BTC Evaluation",
+            award: awards.hackaithon,
             short: "HackAIthon 2026",
         },
     },
