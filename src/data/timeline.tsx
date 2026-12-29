@@ -34,7 +34,7 @@ export const timelineEvents: TimelineEvent[] = [
     id: "t12",
     sources: awards.aiChallenge.sources,
     date: "17/10/2026",
-    description: "Third Prize — AI Challenge HCMC 2026 (Division A, team APCS ⊕ CNTN)",
+    description: `${awards.aiChallenge.result} — AI Challenge HCMC 2026 (Division A, team APCS ⊕ CNTN)`,
     details: ["Awarded by the Ho Chi Minh City Department of Science and Technology"],
     highlight: true,
   },
@@ -63,7 +63,7 @@ export const timelineEvents: TimelineEvent[] = [
     sources: awards.hackaithon.sources,
     highlight: true,
     date: "23/07/2026",
-    description: "Third Prize — Vietnamese Student HackAIthon 2026 (Category C)",
+    description: `${awards.hackaithon.result} — Vietnamese Student HackAIthon 2026 (Category C)`,
     details: ["Awarded by the Vietnam Student Association"],
   },
   {

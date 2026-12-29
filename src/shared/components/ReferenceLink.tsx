@@ -65,7 +65,8 @@ function SourceEntry({ row }: { row: SourceRow }) {
 }
 
 export function SourcesButton({ sources, className = "" }: { sources: SourceCollection; className?: string }) {
-  const count = sources.groups.flatMap((group) => group.rows).reduce((total, row) => total + row.links.length, 0);
+  // Count each source once, even when a story is available in multiple languages.
+  const count = sources.groups.flatMap((group) => group.rows).filter((row) => row.links.length > 0).length;
   if (!count) return null;
 
   return (

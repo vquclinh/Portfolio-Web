@@ -22,13 +22,16 @@ export type Award = {
   sources: SourceCollection;
 };
 
+const aiChallengeResult = "Third Prize (Top 4)";
+const hackaithonResult = "Third Prize (Top 3)";
+
 export const awards = {
   aiChallenge: {
-    result: "Third Prize",
-    context: "Team APCS ⊕ CNTN · 4th in Division A",
+    result: aiChallengeResult,
+    context: "Team APCS ⊕ CNTN · Division A",
     sources: {
       title: "AI Challenge HCMC 2026",
-      subtitle: "Third Prize · Division A · APCS ⊕ CNTN",
+      subtitle: `${aiChallengeResult} · Division A · APCS ⊕ CNTN`,
       groups: [
         {
           label: "University",
@@ -45,36 +48,16 @@ export const awards = {
             },
           ],
         },
-        {
-          label: "Organizer",
-          rows: [
-            {
-              label: "HCMC Department of Science and Technology",
-              note: "Award ceremony and team results",
-              links: [{ language: "vi", href: "https://dost.hochiminhcity.gov.vn/chuyen-doi-so/ai-challenge-2026-vinh-danh-52-doi-thi-xuat-sac-mo-huong-ung-dung-va-thuong-mai-ho-cac-giai-phap-ai/" }],
-            },
-          ],
-        },
       ],
     },
   },
   hackaithon: {
-    result: "Third Prize",
+    result: hackaithonResult,
     context: "Category C · Innovator",
     sources: {
       title: "Vietnamese Student HackAIthon 2026",
-      subtitle: "Third Prize · Category C · Innovator",
+      subtitle: `${hackaithonResult} · Category C · Innovator`,
       groups: [
-        {
-          label: "Official results",
-          rows: [
-            {
-              label: "Vietnamese Student HackAIthon",
-              note: "Category C · Final round",
-              links: [{ language: "vi", href: "https://hackaithon.vsds.vn/ket-qua-bang-c-vong-3.html" }],
-            },
-          ],
-        },
         {
           label: "Press coverage",
           rows: [
@@ -90,30 +73,6 @@ export const awards = {
               label: "Vietnam News Agency",
               note: "Chính sách và Cuộc sống",
               links: [{ language: "vi", href: "https://chinhsachcuocsong.vnanet.vn/trao-giai-cho-nhung-sang-tao-bang-ai-cua-hoc-sinh-sinh-vien/91840.html" }],
-            },
-          ],
-        },
-        {
-          label: "Reprints & archives",
-          rows: [
-            {
-              label: "Vietnam.vn",
-              note: "VietNamNet reprint",
-              links: [
-                { language: "en", href: "https://www.vietnam.vn/en/hon-20-truong-dai-hoc-tren-the-gioi-tham-gia-vietnamese-student-hackaithon-2026" },
-                { language: "vi", href: "https://www.vietnam.vn/hon-20-truong-dai-hoc-tren-the-gioi-tham-gia-vietnamese-student-hackaithon-2026" },
-                { language: "fr", href: "https://www.vietnam.vn/fr/hon-20-truong-dai-hoc-tren-the-gioi-tham-gia-vietnamese-student-hackaithon-2026" },
-              ],
-            },
-            {
-              label: "Thông Tin Trực Tuyến",
-              note: "VietNamNet reprint",
-              links: [{ language: "vi", href: "https://thongtintructuyen.net/hon-20-truong-dai-hoc-tren-the-gioi-tham-gia-vietnamese-student-hackaithon-2026-293202.html" }],
-            },
-            {
-              label: "FIT-HCMUS announcement",
-              note: "Archived by School and College Listings",
-              links: [{ language: "vi", href: "https://www.schoolandcollegelistings.com/VN/Ho-Chi-Minh-City/224067755331/Information-Technology---HCMUS#:~:text=V%C3%95%20QU%E1%BB%90C%20LINH%20%C4%90%E1%BA%A0T%20GI%E1%BA%A2I%20BA%20VIETNAMESE%20STUDENT%20HACKAITHON%202026" }],
             },
           ],
         },
