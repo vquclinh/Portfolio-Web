@@ -13,6 +13,7 @@ import codeCupImg from "../assets/prj-img/codecup.png"
 import mednormImg from "../assets/prj-img/mednorm.png"
 import aic2026Img from "../assets/prj-img/aic2026.png"
 import tincoImg from "../assets/prj-img/tinco.png"
+import lifemateImg from "../assets/prj-img/lifemate.webp"
 
 // Publications
 export type Publication = {
@@ -89,6 +90,27 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+    {
+        id: "p14",
+        title: "LifeMate",
+        date: "2026",
+        domain: "AI",
+        section: "featured",
+        summary: "An offline assistant that turns spoken Vietnamese into tool calls on a simulated phone. It uses conversation history to reschedule meetings, set reminders and ask for missing details.",
+        description:
+            "A request like “Dời lịch đó sang thứ Sáu” (“Move it to Friday”) only makes sense in context. LifeMate uses the conversation to identify the event. A fine-tuned PhoWhisper-large model proposes three transcripts. Qwen3.5-4B then plans the task and proposes five possible actions at each step. The agent checks arguments and IDs, votes on complete tool calls, and can ask for missing details before making a change. The language model was adapted with LoRA using supervised fine-tuning and GRPO. The system runs offline in Docker, loading the speech and language models one at a time to limit GPU memory use.",
+        tags: ["Python", "PhoWhisper", "Qwen3.5-4B", "LoRA", "GRPO", "vLLM", "Docker"],
+        demo: "",
+        github: import.meta.env.VITE_LIFEMATE_PUBLIC === "true"
+            ? "https://github.com/vquclinh/zaic2026-lifemate"
+            : "",
+        image: lifemateImg,
+        competition: {
+            name: "Zalo AI Challenge 2026",
+            subtitle: "Public test: 71.85",
+            short: "Zalo AI Challenge 2026",
+        },
+    },
     {
         id: "p10",
         title: "AIC26-Retrieval",
